@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria</title>
+</head>
+<body>
+    <h1>Livros disponíveis</h1>
+    <ul>
+        {% for livro in livros %}
+            <li>
+                <strong>{{ livro.titulo }}</strong> -
+                {{ livro.autor }} — R$ {{ livro.preco }}
+            </li>
+        {% empty %}
+            <li>Nenhum livro cadastrado.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'adicionar_livro' %}">Adicionar novo livro</a></p>
+</body>
+</html>
