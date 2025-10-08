@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Livraria</title>
+</head>
+<body>
+    <h1>Lista de Livros</h1>
+
+    <a href="{% url 'novo_livro' %}">+ Novo Livro</a>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Preço</th>
+            <th>Ações</th>
+        </tr>
+        {% for livro in livros %}
+        <tr>
+            <td>{{ livro.titulo }}</td>
+            <td>{{ livro.autor }}</td>
+            <td>R$ {{ livro.preco }}</td>
+            <td>
+                <a href="{% url 'editar_livro' livro.id %}">Editar</a> |
+                <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Nenhum livro cadastrado.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

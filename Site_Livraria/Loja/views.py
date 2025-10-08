@@ -1,4 +1,6 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Livro
+from .form import LivroForm
 
 LIVROS = [
     {"titulo": "Python Básico", "autor": "João Silva", "preco": 50.0},
@@ -9,8 +11,12 @@ LIVROS = [
     {"titulo": "Django Básico", "autor": "André Silva", "preco": 57.0}
 ]
 
-def listar_livros(request):
+def lista_livros(request):
     return  render(request, "lista.html", {"livros" : LIVROS})
+
+def listar_livros(request):
+    livros = Livro.objects.all()
+    return render(request, 'listar_ORM.html', {'livros': livros})
 
 def adicionar_livro(request):
     if request.method == "POST":
@@ -29,3 +35,31 @@ def adicionar_livro(request):
         return redirect("listar_livros")
 
     return render(request, "form_atualiza.html")
+
+def novo_livro(request):
+    if request.method == 'POST':
+        form = LivroForm(request.POST)
+        if form.is_valid():
+            form.save()  # ORM: INSERT no banco
+            return redirect('listar_livros')
+    else:
+        form = LivroForm()
+    return render(request, 'form_novo_ORM.html', {'form': form, 'titulo': 'Novo Livro'})
+
+def editar_livro(request, id):
+    livro = get_object_or_404(Livro, id=id)
+    if request.method == 'POST':
+        form = LivroForm(request.POST, instance=livro)
+        if form.is_valid():
+            form.save()  # ORM: UPDATE no banco
+            return redirect('listar_livros')
+    else:
+        form = LivroForm(instance=livro)
+    return render(request, 'form_novo_ORM.html', {'form': form, 'titulo': 'Editar Livro'})
+
+def excluir_livro(request, id):
+    livro = get_object_or_404(Livro, id=id)
+    if request.method == 'POST':
+        livro.delete()  # ORM: DELETE no banco
+        return redirect('listar_livros')
+    return render(request, 'confirmar_exclusao.html', {'livro': livro})

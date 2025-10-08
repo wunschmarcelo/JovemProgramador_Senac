@@ -16,10 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from Loja.views import listar_livros, adicionar_livro
+from Loja.views import listar_livros, lista_livros, adicionar_livro, novo_livro, editar_livro, excluir_livro
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('listar_livros', listar_livros, name="listar_livros"),
+    path('lista_livros', lista_livros, name="lista_livros"),
     path('adicionar/', adicionar_livro, name='adicionar_livro'),
+    path('', listar_livros, name='listar_livros'),
+    path('novo/', novo_livro, name='novo_livro'),
+    path('editar/<int:id>/', editar_livro, name='editar_livro'),
+    path('excluir/<int:id>/', excluir_livro, name='excluir_livro'),
 ]
